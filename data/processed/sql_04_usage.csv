@@ -1,0 +1,37 @@
+grp,metric,n_answered,pct_yes
+all adults,borrowed from a financial institution,1000,14.0
+all adults,borrowed from family or friends,1000,35.5
+all adults,borrowed in the past year,1000,46.1
+all adults,has internet access,995,27.0
+all adults,made or received a digital payment,1000,45.3
+all adults,owns a mobile phone,1000,78.9
+all adults,saved at a financial institution,999,6.0
+all adults,saved in an informal savings club,996,8.7
+all adults,saved in the past year,1000,23.4
+financial institution,borrowed from a financial institution,380,19.2
+financial institution,borrowed from family or friends,380,44.4
+financial institution,borrowed in the past year,380,57.5
+financial institution,has internet access,378,37.6
+financial institution,made or received a digital payment,380,80.0
+financial institution,owns a mobile phone,380,89.3
+financial institution,saved at a financial institution,379,13.4
+financial institution,saved in an informal savings club,378,14.5
+financial institution,saved in the past year,380,35.6
+mobile money only,borrowed from a financial institution,149,13.9
+mobile money only,borrowed from family or friends,149,42.2
+mobile money only,borrowed in the past year,149,54.3
+mobile money only,has internet access,148,28.3
+mobile money only,made or received a digital payment,149,100.0
+mobile money only,owns a mobile phone,149,84.8
+mobile money only,saved at a financial institution,149,0.4
+mobile money only,saved in an informal savings club,149,10.8
+mobile money only,saved in the past year,149,25.3
+no account,borrowed from a financial institution,471,9.8
+no account,borrowed from family or friends,471,26.2
+no account,borrowed in the past year,471,34.5
+no account,has internet access,469,18.1
+no account,made or received a digital payment,471,0.0
+no account,owns a mobile phone,471,68.8
+no account,saved at a financial institution,471,1.9
+no account,saved in an informal savings club,469,3.4
+no account,saved in the past year,471,13.0

@@ -77,3 +77,18 @@ All counts come from the script output.
 Checks in the script: 1,000 rows, unique id, positive weights, all flags only 0, 1 or missing, account types
 add to 1,000. After cleaning, weighted account shares match the raw file: 52.8% overall, 43.5% women,
 62.9% men, 50.0% rural, 53.7% urban.
+
+## Notes from the SQL step (`sql/`, `scripts/04_run_queries.py`)
+
+- **Digital payment is tied to having an account.** `any_digital_payment` is 1 for all 149 mobile-money-only
+  people, for 302 of 380 people with a financial institution account, and for none of the 471 people with no
+  account. So "uses digital payments" mostly repeats "has an account", and I will not present it as a separate
+  finding.
+- **9 people with no account say they saved at a financial institution** (1.9% weighted). I cannot explain
+  this from the file. They stay in as they are, and I will not draw conclusions from that cell.
+- **Barrier shares use the people who answered.** "Don't know" is left out of the denominator, so the share
+  can differ slightly from one that counts everyone asked (for example "too expensive": 567 answered of 620).
+- **Outputs.** `data/processed/sql_*.csv` hold weighted shares, gaps and counts only, with no respondent rows.
+  The script asserts this, and that any group under 30 respondents shows no share.
+- **Cross-check.** Women with an account 43.5% and "lack money" among people with no financial institution
+  account 78.2% match pandas on the clean file (within 0.05).

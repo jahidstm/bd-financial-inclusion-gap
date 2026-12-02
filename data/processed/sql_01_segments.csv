@@ -1,0 +1,21 @@
+dimension,segment,n,n_eff,pct_account,pct_fin_inst,pct_mobile_only,pct_no_account
+age,15-24,230,190.6,47.8,33.6,14.2,52.2
+age,25-34,264,200.7,58.3,45.8,12.5,41.7
+age,35-49,268,214.9,54.0,36.0,17.9,46.0
+age,50+,238,182.7,50.9,35.2,15.7,49.1
+all,all adults,1000,786.9,52.8,37.7,15.1,47.2
+area,rural,260,208.3,50.0,30.1,19.9,50.0
+area,urban,740,580.9,53.7,40.1,13.6,46.3
+education,primary or less,441,340.6,46.6,29.2,17.4,53.4
+education,secondary or more,558,456.0,56.6,42.8,13.8,43.4
+gender,men,412,335.2,62.9,45.3,17.5,37.1
+gender,women,588,464.4,43.5,30.6,12.9,56.5
+income,poorest 40%,394,311.1,48.7,33.4,15.2,51.3
+income,richer 60%,606,475.9,55.6,40.5,15.1,44.4
+income quintile,Q1,193,149.2,44.4,32.2,12.2,55.6
+income quintile,Q2,201,162.3,52.8,34.7,18.2,47.2
+income quintile,Q3,209,163.1,58.0,41.5,16.5,42.0
+income quintile,Q4,206,164.2,61.3,42.0,19.3,38.7
+income quintile,Q5,191,149.5,47.4,38.0,9.4,52.6
+workforce,in workforce,421,334.4,60.7,43.5,17.1,39.3
+workforce,out of workforce,579,457.6,46.1,32.7,13.4,53.9

@@ -1,0 +1,25 @@
+grp,reason,n_answered,pct_yes,rank_in_group
+mobile money only,lack money,148,81.4,1
+mobile money only,too expensive,142,53.1,2
+mobile money only,no need,146,35.7,3
+mobile money only,lack documents,148,34.0,4
+mobile money only,too far,149,28.7,5
+mobile money only,family member has one,148,28.6,6
+mobile money only,lack trust,149,9.1,7
+mobile money only,religious reasons,147,7.3,8
+no account,lack money,469,77.1,1
+no account,too expensive,425,46.1,2
+no account,too far,456,33.5,3
+no account,lack documents,459,27.4,4
+no account,no need,454,26.2,5
+no account,lack trust,457,24.6,6
+no account,family member has one,468,20.7,7
+no account,religious reasons,450,8.8,8
+no account at a financial institution,lack money,617,78.2,1
+no account at a financial institution,too expensive,567,47.9,2
+no account at a financial institution,too far,605,32.3,3
+no account at a financial institution,lack documents,607,29.0,4
+no account at a financial institution,no need,600,28.6,5
+no account at a financial institution,family member has one,616,22.6,6
+no account at a financial institution,lack trust,606,20.7,7
+no account at a financial institution,religious reasons,597,8.4,8
