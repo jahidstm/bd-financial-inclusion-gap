@@ -92,3 +92,18 @@ add to 1,000. After cleaning, weighted account shares match the raw file: 52.8% 
   The script asserts this, and that any group under 30 respondents shows no share.
 - **Cross-check.** Women with an account 43.5% and "lack money" among people with no financial institution
   account 78.2% match pandas on the clean file (within 0.05).
+
+## Notes from the Excel step (`scripts/05_build_excel.py`)
+
+- `sql/02_gaps.sql` now also returns the effective sample size of each group and a sixth pair (out of
+  workforce vs in workforce), so the Excel gap table can compute intervals and p-values itself and match the
+  notebook. The outputs in `data/processed/sql_02_gaps.csv` were regenerated.
+- Two workbooks come from one script. The committed `Inclusion_Segment_Profile.xlsx` holds weighted
+  aggregates only. The local `_full.xlsx` also holds the respondent columns it needs and computes the same
+  numbers by formula (gitignored).
+- Checked in Excel: no error cells in either workbook. The full workbook reproduces the notebook's gaps,
+  intervals and p-values (for example rural vs urban p = 0.358, Q4 vs Q5 p = 0.012). The committed workbook
+  differs by at most a few thousandths in p (0.359) and a few units in counts, because its inputs are rounded
+  to 0.1.
+- The target sizing sheet takes an example population (100,000) that the user replaces. It is an input, not
+  a finding.
