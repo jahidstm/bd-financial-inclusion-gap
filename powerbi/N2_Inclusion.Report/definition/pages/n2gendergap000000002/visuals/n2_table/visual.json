@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "n2_table",
+  "position": {
+    "x": 882,
+    "y": 260,
+    "z": 15,
+    "height": 336,
+    "width": 378
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "workforce"
+                }
+              },
+              "queryRef": "fact_respondent.workforce",
+              "nativeQueryRef": "workforce",
+              "displayName": "Work"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "gender"
+                }
+              },
+              "queryRef": "fact_respondent.gender",
+              "nativeQueryRef": "gender",
+              "displayName": "Gender"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "Respondents"
+                }
+              },
+              "queryRef": "fact_respondent.Respondents",
+              "nativeQueryRef": "Respondents",
+              "displayName": "n"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "% Any Account"
+                }
+              },
+              "queryRef": "fact_respondent.% Any Account",
+              "nativeQueryRef": "% Any Account",
+              "displayName": "Account"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "Any Account Low"
+                }
+              },
+              "queryRef": "fact_respondent.Any Account Low",
+              "nativeQueryRef": "Any Account Low",
+              "displayName": "Low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_respondent"
+                    }
+                  },
+                  "Property": "Any Account High"
+                }
+              },
+              "queryRef": "fact_respondent.Any Account High",
+              "nativeQueryRef": "Any Account High",
+              "displayName": "High"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'With 95% interval'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minimal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

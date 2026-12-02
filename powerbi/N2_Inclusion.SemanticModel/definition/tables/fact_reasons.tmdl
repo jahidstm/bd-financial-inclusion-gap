@@ -1,0 +1,47 @@
+table fact_reasons
+
+	measure 'Answers' = COUNTROWS(fact_reasons)
+		formatString: #,0
+
+	measure 'People Asked' = DISTINCTCOUNT(fact_reasons[respondent_id])
+		formatString: #,0
+
+	measure '% Gave Reason' = IF([Answers] < 30, BLANK(), DIVIDE(SUMX(fact_reasons, fact_reasons[wgt] * fact_reasons[said_yes]), SUM(fact_reasons[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	column respondent_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: respondent_id
+
+	column wgt
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: wgt
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column said_yes
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: said_yes
+
+	partition fact_reasons = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-financial-inclusion-gap\powerbi\data\fact_reasons.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"respondent_id", Int64.Type}, {"wgt", type number}, {"reason", type text}, {"said_yes", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

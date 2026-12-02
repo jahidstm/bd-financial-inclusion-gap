@@ -1,0 +1,44 @@
+table fact_usage
+
+	measure 'Usage Answers' = COUNTROWS(fact_usage)
+		formatString: #,0
+
+	measure '% Yes' = IF([Usage Answers] < 30, BLANK(), DIVIDE(SUMX(fact_usage, fact_usage[wgt] * fact_usage[flag]), SUM(fact_usage[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	column respondent_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: respondent_id
+
+	column wgt
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: wgt
+
+	column metric
+		dataType: string
+		summarizeBy: none
+		sourceColumn: metric
+
+	column flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: flag
+
+	partition fact_usage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-financial-inclusion-gap\powerbi\data\fact_usage.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"respondent_id", Int64.Type}, {"wgt", type number}, {"metric", type text}, {"flag", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,127 @@
+table fact_respondent
+
+	measure 'Respondents' = COUNTROWS(fact_respondent)
+		formatString: #,0
+
+	measure 'Effective n' = DIVIDE(SUM(fact_respondent[wgt]) ^ 2, SUMX(fact_respondent, fact_respondent[wgt] ^ 2))
+		formatString: 0.0
+
+	measure '% Any Account' = IF([Respondents] < 30, BLANK(), DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_account]), SUM(fact_respondent[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure '% Financial Institution' = IF([Respondents] < 30, BLANK(), DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_fin_inst]), SUM(fact_respondent[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure '% Mobile Money Only' = IF([Respondents] < 30, BLANK(), DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_mobile_only]), SUM(fact_respondent[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure '% No Account' = IF([Respondents] < 30, BLANK(), DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_no_account]), SUM(fact_respondent[wgt])))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Any Account Low' = VAR p = [% Any Account] VAR ne = [Effective n] VAR z = 1.96 RETURN IF(ISBLANK(p), BLANK(), (p + z ^ 2 / (2 * ne)) / (1 + z ^ 2 / ne) - z * SQRT(p * (1 - p) / ne + z ^ 2 / (4 * ne ^ 2)) / (1 + z ^ 2 / ne))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Any Account High' = VAR p = [% Any Account] VAR ne = [Effective n] VAR z = 1.96 RETURN IF(ISBLANK(p), BLANK(), (p + z ^ 2 / (2 * ne)) / (1 + z ^ 2 / ne) + z * SQRT(p * (1 - p) / ne + z ^ 2 / (4 * ne ^ 2)) / (1 + z ^ 2 / ne))
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Gender Gap' = 100 * (CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent[gender]), fact_respondent[gender] = "Men") - CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent[gender]), fact_respondent[gender] = "Women"))
+		formatString: 0.0
+
+	measure 'Gap vs All Adults' = 100 * ([% Any Account] - CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent)))
+		formatString: 0.0
+
+	measure 'Headline' = IF(ISBLANK([% Any Account]), "Fewer than 30 people in this selection", FORMAT([% Any Account], "0.0%") & " of adults have an account (n = " & FORMAT([Respondents], "#,##0") & ")")
+
+	column respondent_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: respondent_id
+
+	column wgt
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: wgt
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+
+	column area
+		dataType: string
+		summarizeBy: none
+		sourceColumn: area
+
+	column income_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: income_group
+
+	column income_quintile
+		dataType: string
+		summarizeBy: none
+		sourceColumn: income_quintile
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column education
+		dataType: string
+		summarizeBy: none
+		sourceColumn: education
+
+	column workforce
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workforce
+
+	column account_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_type
+
+	column has_account
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: has_account
+
+	column has_fin_inst
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: has_fin_inst
+
+	column has_mobile_only
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: has_mobile_only
+
+	column has_no_account
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: has_no_account
+
+	partition fact_respondent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-financial-inclusion-gap\powerbi\data\fact_respondent.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"respondent_id", Int64.Type}, {"wgt", type number}, {"gender", type text}, {"area", type text}, {"income_group", type text}, {"income_quintile", type text}, {"age_band", type text}, {"education", type text}, {"workforce", type text}, {"account_type", type text}, {"has_account", Int64.Type}, {"has_fin_inst", Int64.Type}, {"has_mobile_only", Int64.Type}, {"has_no_account", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

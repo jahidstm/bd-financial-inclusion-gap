@@ -1,0 +1,7 @@
+relationship fact_reasons_respondent
+	fromColumn: fact_reasons.respondent_id
+	toColumn: fact_respondent.respondent_id
+
+relationship fact_usage_respondent
+	fromColumn: fact_usage.respondent_id
+	toColumn: fact_respondent.respondent_id

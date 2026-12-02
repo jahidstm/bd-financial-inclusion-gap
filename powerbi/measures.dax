@@ -1,0 +1,91 @@
+// Measures for N2_Inclusion.
+// Use: Power BI Desktop -> DAX query view -> paste the whole file -> Run
+//      -> click "Update model: Add new measure" above each MEASURE line.
+// Every share is weighted with the survey weight (wgt) and is blank for a selection with fewer than 30 people.
+DEFINE
+    // people in the current selection
+    MEASURE fact_respondent[Respondents] = COUNTROWS(fact_respondent)
+
+    // Kish effective sample size: what the weights leave of the sample, used for the intervals
+    MEASURE fact_respondent[Effective n] =
+        DIVIDE(SUM(fact_respondent[wgt]) ^ 2, SUMX(fact_respondent, fact_respondent[wgt] ^ 2))
+
+    // weighted share with any account (financial institution or mobile money)
+    MEASURE fact_respondent[% Any Account] =
+        IF([Respondents] < 30, BLANK(),
+            DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_account]),
+                   SUM(fact_respondent[wgt])))
+
+    // weighted share with an account at a financial institution
+    MEASURE fact_respondent[% Financial Institution] =
+        IF([Respondents] < 30, BLANK(),
+            DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_fin_inst]),
+                   SUM(fact_respondent[wgt])))
+
+    // weighted share with mobile money but no financial institution account
+    MEASURE fact_respondent[% Mobile Money Only] =
+        IF([Respondents] < 30, BLANK(),
+            DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_mobile_only]),
+                   SUM(fact_respondent[wgt])))
+
+    // weighted share with no account at all
+    MEASURE fact_respondent[% No Account] =
+        IF([Respondents] < 30, BLANK(),
+            DIVIDE(SUMX(fact_respondent, fact_respondent[wgt] * fact_respondent[has_no_account]),
+                   SUM(fact_respondent[wgt])))
+
+    // lower end of the 95% Wilson interval for % Any Account (approximate, see decision_log.md)
+    MEASURE fact_respondent[Any Account Low] =
+        VAR p = [% Any Account]
+        VAR ne = [Effective n]
+        VAR z = 1.96
+        RETURN
+            IF(ISBLANK(p), BLANK(),
+                (p + z ^ 2 / (2 * ne)) / (1 + z ^ 2 / ne)
+                    - z * SQRT(p * (1 - p) / ne + z ^ 2 / (4 * ne ^ 2)) / (1 + z ^ 2 / ne))
+
+    // upper end of the 95% Wilson interval
+    MEASURE fact_respondent[Any Account High] =
+        VAR p = [% Any Account]
+        VAR ne = [Effective n]
+        VAR z = 1.96
+        RETURN
+            IF(ISBLANK(p), BLANK(),
+                (p + z ^ 2 / (2 * ne)) / (1 + z ^ 2 / ne)
+                    + z * SQRT(p * (1 - p) / ne + z ^ 2 / (4 * ne ^ 2)) / (1 + z ^ 2 / ne))
+
+    // men minus women in percentage points, ignoring the gender slicer; other slicers still apply
+    MEASURE fact_respondent[Gender Gap] =
+        100 * (CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent[gender]), fact_respondent[gender] = "Men")
+            - CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent[gender]), fact_respondent[gender] = "Women"))
+
+    // this selection minus all 1,000 adults, in percentage points (all slicers ignored for the comparison)
+    MEASURE fact_respondent[Gap vs All Adults] =
+        100 * ([% Any Account] - CALCULATE([% Any Account], REMOVEFILTERS(fact_respondent)))
+
+    // title that changes with the slicers
+    MEASURE fact_respondent[Headline] =
+        IF(ISBLANK([% Any Account]), "Fewer than 30 people in this selection",
+            FORMAT([% Any Account], "0.0%") & " of adults have an account (n = "
+                & FORMAT([Respondents], "#,##0") & ")")
+
+    // answers given to the reasons question (people could give several reasons)
+    MEASURE fact_reasons[Answers] = COUNTROWS(fact_reasons)
+
+    // people without a financial institution account who answered at least one reason
+    MEASURE fact_reasons[People Asked] = DISTINCTCOUNT(fact_reasons[respondent_id])
+
+    // weighted share of those who answered who gave this reason
+    MEASURE fact_reasons[% Gave Reason] =
+        IF([Answers] < 30, BLANK(),
+            DIVIDE(SUMX(fact_reasons, fact_reasons[wgt] * fact_reasons[said_yes]),
+                   SUM(fact_reasons[wgt])))
+
+    // answers per measure in the saving, borrowing and phone table
+    MEASURE fact_usage[Usage Answers] = COUNTROWS(fact_usage)
+
+    // weighted share answering yes
+    MEASURE fact_usage[% Yes] =
+        IF([Usage Answers] < 30, BLANK(),
+            DIVIDE(SUMX(fact_usage, fact_usage[wgt] * fact_usage[flag]),
+                   SUM(fact_usage[wgt])))
