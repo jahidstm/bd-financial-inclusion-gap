@@ -1,0 +1,25 @@
+# World Bank microdata: raw files and anything built from respondent rows stay local
+data/raw/*
+!data/raw/.gitkeep
+data/processed/clean_*
+powerbi/data/
+excel/*_full.xlsx
+*.dta
+*.sav
+*.zip
+
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.env
+pgpass.conf
+~$*
+*.pbix
+*.tmp
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+TASKS.md
+.DS_Store
+Thumbs.db
+desktop.ini
