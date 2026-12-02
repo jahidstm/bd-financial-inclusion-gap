@@ -42,7 +42,7 @@ All of these are differences between groups. None of them shows a cause.
 - Out of vs in the workforce: 46.1% vs 60.7%, gap 14.6 [7.6, 21.5], p < 0.001. **Strong**, but it overlaps
   with gender: 450 of the 588 women are out of the workforce, against 129 of the 412 men.
 - Poorest 40% vs richer 60%: gap 6.9 [-0.2, 14.1], p = 0.057. **Weak.**
-- Age 15-24 vs 25 and over: gap 6.8 [-1.4, 14.9], p = 0.10. **Weak.**
+- Age 15-24 vs 25 and over: gap 6.7 [-1.4, 14.9], p = 0.10. **Weak.**
 - Rural vs urban: gap 3.7 [-4.2, 11.6], p = 0.36. **Weak.**
 
 ## 5. Mobile money hides a rural gap in bank-type accounts
